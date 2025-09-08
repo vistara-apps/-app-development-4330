@@ -1,12 +1,35 @@
 {
   "name": "legalease-frame",
-  "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "LegalEase Frame - Understand your rights, act with confidence",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "server:dev": "cd server && npm run dev",
+    "client:dev": "cd client && npm run dev",
+    "build": "npm run client:build",
+    "client:build": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "install:all": "npm install && cd server && npm install && cd client && npm install",
+    "test": "cd server && npm test",
     "preview": "vite preview"
+  },
+  "keywords": [
+    "legal",
+    "farcaster",
+    "frame",
+    "ai",
+    "base",
+    "miniapp",
+    "legal-advice",
+    "templates",
+    "rights"
+  ],
+  "author": "LegalEase Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vistara-apps/legalease-frame.git"
   },
   "dependencies": {
     "@dynamic-labs/ethereum": "^2.0.0",
@@ -29,6 +52,11 @@
     "vite": "^5.4.1",
     "tailwindcss": "^3.4.11",
     "postcss": "^8.4.0",
-    "autoprefixer": "^10.4.0"
+    "autoprefixer": "^10.4.0",
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
   }
 }
